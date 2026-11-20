@@ -564,12 +564,6 @@ if args.check_server :
         accessions = input_ac
     # Use the organisms_data file
     else :
-        # print("Load organism description data ["+ genomes_data_file+"]...")
-        # df = pd.read_csv(genomes_data_file, sep='\t', header=0,dtype={'Taxid': "str"})
-        # print("Transform into array ...")
-        # #Species Name	Taxid	Assembly Accession	Existing Annotation	Existing Protein Sequence	URL
-        # tab_data = df[['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL']].to_numpy()    
-        # print("Ok.")
         tab_data = get_organims_data_array(genomes_data_file)
         dico = {}
         for line in tab_data:
@@ -590,57 +584,26 @@ if args.accession_list :
         for accession in accfile.readlines():
             accession = accession.rstrip()
             input_ac.append(accession)
-    # print("Load organism description data ["+ genomes_data_file+"]...")
-    # df = pd.read_csv(genomes_data_file, sep='\t', header=0,dtype={'Taxid': "str"})
-    # print("Transform into array ...")
-    # #Species Name	Taxid	Assembly Accession	Existing Annotation	Existing Protein Sequence	URL
-    # tab_data = df[['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL']].to_numpy()    
-    # print("Ok.")
     tab_data = get_organims_data_array(genomes_data_file)
     check_organisms_data(input_ac,tab_data)
     sys.exit(0)
 
 
 if args.check_duplication :
-    # print("Load organism description data ["+ genomes_data_file+"]...")
-    # df = pd.read_csv(genomes_data_file, sep='\t', header=0,dtype={'Taxid': "str"})
-    # print("Transform into array ...")
-    # #Species Name	Taxid	Assembly Accession	Existing Annotation	Existing Protein Sequence	URL
-
-    # tab_data = df[['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL']].to_numpy()    
-    # print("Ok.")
-
     tab_data = get_organims_data_array(genomes_data_file)
     print("Load NCBI data ...")
     df_ncbi =  pd.read_csv("assembly_summary_genbank.mod.txt", comment='#', sep='\t', header=0,low_memory=False)
     print("Ok.")
-
-    print("Extract info form NCBI ...")
+    print("Extract info form assembly_summary_genbank ...")
     tab_ncbi = df_ncbi[['assembly_accession', 'organism_name','taxid','asm_name','ftp_path','annotation_name']].to_numpy()
     tab_ncbi_2 = df_ncbi[['gbrs_paired_asm', 'organism_name','taxid','asm_name','ftp_path','annotation_name']].to_numpy()
     dico_ncbi = get_dico(tab_ncbi)
     dico_ncbi_2  = get_dico(tab_ncbi_2)
     print("Ok.")
-    print("Check data...")
-    # Analyse the full contents or an extract of the organisms_data file 
     check_tab(tab_data)
 
 if args.merge :
     genomes_data_file_to_merge = args.merge
-    # print("Load organism description data ["+ genomes_data_file+"]...")
-    # df = pd.read_csv(genomes_data_file, sep='\t', header=0,dtype={'Taxid': "str"})
-    # print("Transform into array ...")
-    # #Species Name	Taxid	Assembly Accession	Existing Annotation	Existing Protein Sequence	URL
-    # tab_data = df[['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL']].to_numpy()    
-    # print("Ok.")
-
     tab_data = get_organims_data_array(genomes_data_file)
     tab_data_merge = get_organims_data_array(genomes_data_file_to_merge)
-
-    # print("Load organism description data to merge ["+ genomes_data_file_to_merge+"]...")
-    # df_merge = pd.read_csv(genomes_data_file_to_merge, sep='\t', header=0,dtype={'Taxid': "str"})
-    # print("Transform into array ...")
-    # #Species Name	Taxid	Assembly Accession	Existing Annotation	Existing Protein Sequence	URL
-    # tab_data_merge = df_merge[['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL']].to_numpy()    
-    # print("Ok.")
     merge_tab(tab_data,tab_data_merge)
