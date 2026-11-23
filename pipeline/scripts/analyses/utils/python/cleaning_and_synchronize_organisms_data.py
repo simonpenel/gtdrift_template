@@ -541,8 +541,10 @@ parser.add_argument('-m', '--merge',
 parser.add_argument('--accession_list', 
     type=str, 
     required=False, 
-    help='Chek if a list of accession (in a file) are present in the organisms_data_file. Create a list of missing accessions to be used to upate organisms_data and download files\
-    if used with --check_server, check if accessions are on the server' )
+    help='Chek if a list of accession (in a file) are present in the organisms_data_file. \
+    Create a list of missing accessions to be used to dowload missing organisms \
+    (and create a file to add to organisms_data file) with get_list_from_accessions_new.smk.\
+    If used with --check_server, check if accessions are on the server' )
 
 args = parser.parse_args()
 genomes_data_file = pathGTDriftData + "organisms_data"
