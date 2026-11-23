@@ -18,7 +18,7 @@ export nl=`echo $PATH|wc|awk '{print $1}'`
 echo $nl
 if [[ $nl -ne 1 ]]
 then
-echo "Duplication for $genome_assembly in  $organisms_data"
+echo "Duplication or missing data for $genome_assembly in  $organisms_data"
 exit 1
 fi
 
@@ -43,7 +43,7 @@ fi
 #cd ${symlink_directory}
 if [[ ${storage} == irods ]]; then
 echo "CREATE ${genomeOutput}"
-echo /lbbeZone/home/penel/gtdrift/genome_seq/${BASENAME}_genomic.fna > ${genomeOutput}
+echo ${BASENAME}_genomic.fna > ${genomeOutput}
 else
 mv ${BASENAME}'_genomic.fna' ${symlink_directory}
 cd ${symlink_directory}
