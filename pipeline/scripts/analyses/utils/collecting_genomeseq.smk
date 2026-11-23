@@ -22,7 +22,7 @@ else:
 
 storagetype  = config["storagetype"]
 
-rule collect_everything:
+rule all:
      input:
          expand( pathGTDriftData + "genome_assembly/{genome_assembly}/genome_seq/genomic.fna.path",genome_assembly=assembly_list)
 
@@ -31,14 +31,14 @@ rule collect_everything:
 rule download_NCBI_genome:
     # Telecharge le genome du NCBI
     input : 
-        #organisms_data = pathGTDriftData + "organisms_data"
-        organisms_data =  "../explore_irods/updated_organisms_data.csv"
+        organisms_data = pathGTDriftData + "organisms_data"
+        #organisms_data =  "../explore_irods/updated_organisms_data.csv"
     params:
         symlink_directory = pathGTDriftData + "genome_assembly/{genome_assembly}/genome_seq/"
     output:
         genome_path = pathGTDriftData + "genome_assembly/{genome_assembly}/genome_seq/genomic.fna.path"
     shell:
-        "{pathGTDriftScripts}analyses/collecting_genome_annotation_pixi/download_genome_new.sh {input.organisms_data} {wildcards.genome_assembly} {output.genome_path} {params.symlink_directory} {storagetype}"
+        "{pathGTDriftScripts}analyses/utils/bash/download_genome.sh {input.organisms_data} {wildcards.genome_assembly} {output.genome_path} {params.symlink_directory} {storagetype}"
 
 
 # Ne se lance que sur un noeud (-j = 1) sinon bug
