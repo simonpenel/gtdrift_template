@@ -51,9 +51,9 @@ rule concatenate_all_buscos:
     """
     input:
         busco_prot = expand(pathGTDriftGlobalResults + GLOBAL_RESULTS 
-        + "extracted_buscos/{accession}_all_buscos.fa", accession=ACCESSNB_ANNOTED),
+        + "extracted_buscos_protein/{accession}_all_buscos.fa", accession=ACCESSNB_ANNOTED),
         busco_dna = expand(pathGTDriftGlobalResults + GLOBAL_RESULTS 
-        + "extracted_buscos/{accession}_all_buscos.fa", accession=ACCESSNB_NOT_ANNOTED)
+        + "extracted_buscos_genome/{accession}_all_buscos.fa", accession=ACCESSNB_NOT_ANNOTED)
     output:
         busco_cat = pathGTDriftGlobalResults + GLOBAL_RESULTS + "busco_full.fa"
     shell:

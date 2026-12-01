@@ -44,8 +44,17 @@ rule all:
     input:
         fam =  pathGTDriftGlobalResults + GLOBAL_RESULTS  + "list_pairs_genus",
         singles =  pathGTDriftGlobalResults + GLOBAL_RESULTS + "list_orphans_genus",
-        busco =  pathGTDriftGlobalResults + GLOBAL_RESULTS + "busco_pairs_genus"
+        busco =  pathGTDriftGlobalResults + GLOBAL_RESULTS + "busco_pairs_genus",
+        filtered = pathGTDriftGlobalResults + GLOBAL_RESULTS + "filtered_organisms_data"
 
+rule filtered_organisms:
+    input: pathGTDriftData + "organisms_data",
+    output: pathGTDriftGlobalResults + GLOBAL_RESULTS + "filtered_organisms_data"
+    shell:
+        """
+        python3 ../utils_genome_divergence/python/filtered_organisms.py -i {input} -o {output}
+        """
+        
 rule make_blast_db:
     input:
         busco =  pathGTDriftGlobalResults + GLOBAL_RESULTS + "busco_full.fa"
@@ -81,7 +90,7 @@ rule get_genus_list:
         singles =  pathGTDriftGlobalResults + GLOBAL_RESULTS + "list_orphans_genus"
     shell:
         """
-        python3 ../utils/python/generate_pairs.py -i {input.species} -t {input.tax_data} -l "Genus" -o {output.fam} -s {output.singles}
+        python3 ../utils_genome_divergence/python/generate_pairs.py -i {input.species} -t {input.tax_data} -l "Genus" -o {output.fam} -s {output.singles}
         """
 
 rule create_pair_list_genus:
@@ -92,5 +101,5 @@ rule create_pair_list_genus:
          pathGTDriftGlobalResults + GLOBAL_RESULTS + "busco_pairs_genus"
     shell:
         """
-        python3  ../utils/python/create_busco_pairs.py -i {input.pairs} -b {input.busco} -o {output}
+        python3  ../utils_genome_divergence/python/create_busco_pairs.py -i {input.pairs} -b {input.busco} -o {output}
         """
