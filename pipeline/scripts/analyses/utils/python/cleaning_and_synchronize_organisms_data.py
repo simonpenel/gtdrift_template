@@ -391,8 +391,10 @@ def merge_tab(data,data_merge):
     to_be_updated_annot_ac = []
     new_ac = []
     new_annot_ac = []
+    unchanged_ac = []
     new_lines = []
     updated_lines = []
+    unchanged_lines = []
     for accession in accessions_merge:
         if accession in dico :
             # print("Entry ["+ accession + "] is duplicated")
@@ -421,11 +423,19 @@ def merge_tab(data,data_merge):
             #     not_found_in_summary_ac.append(accession)
             line = dico[accession]
             line_merge = dico_merge[accession]
-            updated_lines = updated_lines + dico_merge[accession]
+            flag_update = False
             if line[0][5] != line_merge[0][5]:
                 to_be_updated_ac.append(accession)
+                flag_update = True
             if line[0][4] != line_merge[0][4]:
-                to_be_updated_annot_ac.append(accession)               
+                to_be_updated_annot_ac.append(accession)
+                flag_update = True
+            if flag_update :
+                updated_lines = updated_lines + dico_merge[accession] 
+            else :
+                unchanged_lines = unchanged_lines + dico_merge[accession] 
+                unchanged_ac.append(accession)
+
 
         
         else :
@@ -453,14 +463,15 @@ def merge_tab(data,data_merge):
     print("New : "+str(len(new_ac)))
     print("Old : "+str(len(old_ac)))    
     print("Duplicated : "+str(len(duplicated_ac)))   
+    print("Unchanged : "+str(len(unchanged_ac)))   
     print("To be updated : "+str(len(to_be_updated_ac)))    
     print("To be updated (annotations): "+str(len(to_be_updated_annot_ac)))     
     pd.DataFrame(new_lines).to_csv("new_organisms_data.csv",na_rep="None",sep='\t',index=False, header = False)
-    pd.DataFrame(old_lines).to_csv("old_organisms_data.csv",na_rep="None",sep='\t',index=False, header = ['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL'])
+    pd.DataFrame(old_lines + unchanged_lines).to_csv("old_organisms_data.csv",na_rep="None",sep='\t',index=False, header = ['Species Name','Taxid','Assembly Accession','Existing Annotation','Existing Protein Sequence','URL'])
     pd.DataFrame(updated_lines).to_csv("updated_organisms_data.csv",na_rep="None",sep='\t',index=False, header = False)
 
     write_json(to_be_updated_ac,to_be_updated_file_json)
-    write_json(to_be_updated_annot_ac,to_be_downloaded_annot_file_json)
+    write_json(to_be_updated_annot_ac,to_be_updated_annot_file_json)
     write_json(new_ac,to_be_downloaded_file_json)
     write_json(new_annot_ac,to_be_downloaded_annot_file_json)
     print("Please")
@@ -521,7 +532,7 @@ missing_file_json = "missing_on_server.json"
 to_be_updated_file_json = "to_be_updated.json" #  genome which must be updated
 to_be_updated_annot_file_json = "to_be_updated_annot.json" #  annotations which must be updated
 to_be_downloaded_file_json = "to_be_downloaded.json" #  new genome which must be dowloaded
-to_be_downloaded_annot_file_json = "to_be_updated_annot.json" #  new annotations which must be downloaded
+to_be_downloaded_annot_file_json = "to_be_downloaded_annot.json" #  new annotations which must be downloaded
 parser = argparse.ArgumentParser(description='')
 parser.add_argument('-d', '--data', 
     type=str,
